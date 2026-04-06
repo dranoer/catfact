@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">catfact</string>
+    <string name="app_name">CatFact</string>
+    <string name="new_fact">Fetch new fact</string>
 </resources>
