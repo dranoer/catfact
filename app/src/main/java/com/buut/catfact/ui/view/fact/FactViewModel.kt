@@ -3,11 +3,14 @@ package com.buut.catfact.ui.view.fact
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.buut.catfact.domain.repository.FactRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class FactViewModel(private val repository: FactRepository) : ViewModel() {
+@HiltViewModel
+class FactViewModel @Inject constructor(private val repository: FactRepository) : ViewModel() {
 
     private val _state = MutableStateFlow<FactUiState>(FactUiState.Loading)
     val state = _state.asStateFlow()
