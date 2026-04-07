@@ -3,6 +3,7 @@ package com.buut.catfact.ui.view.fact
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.buut.catfact.domain.repository.FactRepository
+import com.buut.catfact.ui.mapper.FactUiMapper.toUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,16 +20,14 @@ class FactViewModel @Inject constructor(private val repository: FactRepository) 
         getFact()
     }
 
-    private fun getFact() {
+    internal fun getFact() {
         viewModelScope.launch {
-            repository.getFact()
-                .onSuccess { fact ->
-                    val uiModel = FactUiModel(fact.fact, fact.length)
-                    _state.value = FactUiState.Success(uiModel)
-                }
-                .onFailure { exception ->
-                    _state.value = FactUiState.Error(exception.message ?: "Unknown error")
-                }
+            try {
+                val result = repository.getFact()
+                _state.value = FactUiState.Success(result.toUi())
+            } catch (e: Exception) {
+                _state.value = FactUiState.Error(e.message ?: "Unknown error")
+            }
         }
     }
 }

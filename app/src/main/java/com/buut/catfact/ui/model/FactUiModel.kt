@@ -1,4 +1,4 @@
-package com.buut.catfact.ui.view.fact
+package com.buut.catfact.ui.model
 
 data class FactUiModel(
     val fact: String,
