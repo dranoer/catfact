@@ -9,4 +9,9 @@ object FactUiMapper {
         fact = fact,
         length = length
     )
+
+    fun FactUiModel.toDomain(): Fact = Fact(
+        fact = fact,
+        length = length
+    )
 }

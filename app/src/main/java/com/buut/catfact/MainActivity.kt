@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.buut.catfact.ui.theme.CatfactTheme
 import com.buut.catfact.ui.view.fact.FactScreen
+import com.buut.catfact.ui.view.fav.FavScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -34,7 +35,11 @@ fun AppScreen() {
         startDestination = "fact"
     ) {
         composable(route = "fact") {
-            FactScreen()
+            FactScreen(navigateToFavs = { navController.navigate("fav") })
+        }
+
+        composable(route = "fav") {
+            FavScreen(onBackClick = { navController.popBackStack() })
         }
     }
 }
