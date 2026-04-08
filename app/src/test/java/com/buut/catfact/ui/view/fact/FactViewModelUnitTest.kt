@@ -8,9 +8,10 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.junit.Assert.assertTrue
 
 class FactViewModelUnitTest {
 
@@ -51,6 +52,7 @@ class FactViewModelUnitTest {
         // then
         val state = viewModel.state.value
         assertTrue(state is FactUiState.Error)
+        assertEquals("Network Error", (state as FactUiState.Error).message)
     }
 
     @Test
@@ -61,7 +63,41 @@ class FactViewModelUnitTest {
 
         // then
         val state = viewModel.state.value
+        assertTrue(state is FactUiState.Success)
         val success = state as FactUiState.Success
         assertTrue(success.fact.fact.isNotEmpty())
+    }
+
+    @Test
+    fun `given a fact when saveFav is called then it is added to favs`() = runTest {
+        // given
+        val viewModel = FactViewModel(repository)
+        advanceUntilIdle()
+
+        // when
+        viewModel.saveFav()
+        advanceUntilIdle()
+
+        // then
+        val state = viewModel.state.value
+        assertTrue((state as FactUiState.Success).fact.isFav == true)
+        assertEquals(1, viewModel.favs.value.size)
+    }
+
+    @Test
+    fun `given error state when getFact is called then it tries to load again`() = runTest {
+        // given
+        repository.shouldThrowError = true
+        val viewModel = FactViewModel(repository)
+        advanceUntilIdle()
+        assertTrue(viewModel.state.value is FactUiState.Error)
+
+        // when
+        repository.shouldThrowError = false
+        viewModel.getFact()
+        advanceUntilIdle()
+
+        // then
+        assertTrue(viewModel.state.value is FactUiState.Success)
     }
 }
