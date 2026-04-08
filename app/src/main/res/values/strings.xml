@@ -1,8 +1,7 @@
 <resources>
     <string name="app_name">CatFact</string>
-    <string name="new_fact">Fetch new fact</string>
+    <string name="new_fact">New Fact</string>
     <string name="retry">Retry</string>
-    <string name="favorites">Favorites</string>
-    <string name="see_favs">See favorites</string>
+    <string name="favs">Favorites</string>
     <string name="back">Back to fact</string>
 </resources>
