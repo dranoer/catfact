@@ -1,18 +1,18 @@
-# CatFact App
+# 🐈‍⬛ CatFact App
 
 A simple Android app to discover and save interesting facts about cats. Users can fetch fresh random
 cat facts and save their favorites.
 
-## Tech Stack
+## 👩‍💻 Tech Stack
 
 - **UI**: Jetpack Compose
 - **Architecture**: Clean Architecture + MVVM
-- **DI**: Hilt (Dagger)
+- **DI**: Hilt
 - **Networking**: Retrofit + Kotlinx Serialization
-- **Async**: Coroutines & Flow
-- **Testing**: Unit Tests
+- **Async**: Coroutines + Flow
+- **Testing**: Unit Tests + UI test
 
-## Core Architecture
+## 📐 Core Architecture
 
 The app follows **Clean Architecture** principles using the **MVVM** pattern. It is currently a
 single-module project organized by layers to ensure a clear separation of concerns:
@@ -22,9 +22,10 @@ single-module project organized by layers to ensure a clear separation of concer
 - **Domain Layer**: Contains business logic, including Repository interfaces and Domain Models. It
   defines the contract for data operations, remaining independent of the UI and data sources.
 - **Data Layer**: Responsible for data retrieval from the **catfact.ninja** API. It handles network
-  communication and data mapping.
+  communication, data mapping, and temporary in-memory storage of favorites. In a production setup,
+  this would typically be replaced with a persistent solution such as Room.
 
-## Project Structure
+## 📱 Project Structure
 
 ```
 ├── data                 # Repository implementation, API Service, and DTOs
