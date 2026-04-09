@@ -71,7 +71,7 @@ internal fun FavScreen(onBackClick: () -> Unit, viewModel: FactViewModel = hiltV
 }
 
 @Composable
-private fun FavContent(
+internal fun FavContent(
     favs: List<FactUiModel>,
     modifier: Modifier = Modifier
 ) {

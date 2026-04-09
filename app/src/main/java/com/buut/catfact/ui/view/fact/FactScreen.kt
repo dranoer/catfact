@@ -66,7 +66,7 @@ internal fun FactScreen(
 }
 
 @Composable
-private fun FactCardContainer(
+internal fun FactCardContainer(
     state: FactUiState,
     onRetryClick: () -> Unit,
     onFavClick: () -> Unit,
@@ -95,7 +95,7 @@ private fun FactCardContainer(
 }
 
 @Composable
-private fun FactActions(
+internal fun FactActions(
     isFavsEmpty: Boolean,
     onNewFactClick: () -> Unit,
     onSeeFavsClick: () -> Unit,
