@@ -1,5 +1,6 @@
 package com.buut.catfact.ui.view.fact
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.buut.catfact.R
 import com.buut.catfact.ui.model.FactUiModel
+import com.buut.catfact.ui.theme.CatfactTheme
 
 @Composable
 internal fun FactCard(
@@ -66,10 +68,11 @@ internal fun FactCard(
 }
 
 @Composable
-private fun FactText(fact: FactUiModel) {
+private fun FactText(fact: FactUiModel, modifier: Modifier = Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier
     ) {
         Text(
             text = stringResource(R.string.app_name),
@@ -85,7 +88,8 @@ private fun FactText(fact: FactUiModel) {
             textAlign = TextAlign.Center,
             maxLines = 6,
             style = MaterialTheme.typography.headlineSmall.copy(
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface
             )
         )
 
@@ -99,10 +103,11 @@ private fun FactText(fact: FactUiModel) {
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Light Mode")
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true, name = "Dark Mode")
 @Composable
 private fun FactCardPreview() {
-    MaterialTheme {
+    CatfactTheme {
         FactCard(
             fact = FactUiModel(
                 fact = "Cats sleep for around 70% of their lives, which means they can sleep up to 16 hours a day.",
@@ -114,10 +119,11 @@ private fun FactCardPreview() {
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Light Mode")
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true, name = "Dark Mode")
 @Composable
 private fun FactCardNotFavPreview() {
-    MaterialTheme {
+    CatfactTheme {
         FactCard(
             fact = FactUiModel(
                 fact = "Cats have five toes on their front paws, but only four on the back ones.",

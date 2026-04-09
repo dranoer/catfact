@@ -1,5 +1,6 @@
 package com.buut.catfact.ui.view.fav
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.buut.catfact.R
 import com.buut.catfact.ui.model.FactUiModel
+import com.buut.catfact.ui.theme.CatfactTheme
 import com.buut.catfact.ui.view.fact.FactViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,7 +57,7 @@ internal fun FavScreen(onBackClick: () -> Unit, viewModel: FactViewModel = hiltV
                             contentDescription = stringResource(R.string.back)
                         )
                     }
-                },
+                }
             )
         },
     ) { padding ->
@@ -89,7 +91,9 @@ private fun FavItem(fav: FactUiModel) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        ),
     ) {
         Row(
             modifier = Modifier
@@ -100,9 +104,8 @@ private fun FavItem(fav: FactUiModel) {
         ) {
             Text(
                 text = fav.fact,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface)
             )
 
             Icon(
@@ -115,10 +118,11 @@ private fun FavItem(fav: FactUiModel) {
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Light Mode")
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true, name = "Dark Mode")
 @Composable
 private fun FavScreenPreview() {
-    MaterialTheme {
+    CatfactTheme {
         FavContent(
             favs = listOf(
                 FactUiModel(
